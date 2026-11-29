@@ -1,0 +1,93 @@
+# Python bytecode, caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & credentials (keep templates)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Raw datasets & archives (RealWaste ~1.31 GB excluded; do not commit)
+data/
+data/realwaste/
+data/*.zip
+data/*.tar
+data/*.tar.gz
+data/*.7z
+
+# Extracted PyTorch feature caches, incremental chunks & trained checkpoints (RealWaste-derived)
+training/cache/
+training/pilot_cache/
+training/outputs/**/*.pt
+training/outputs/five_class_head/best_five_class_head.pt
+
+# Host-path-containing local evaluation/calibration manifests & reports
+# (originals preserved untouched locally; sanitized copies live in evaluation/results/release_sanitized/)
+evaluation/results/train_manifest.csv
+evaluation/results/validation_manifest.csv
+evaluation/results/duplicate_audit.csv
+evaluation/results/final_test/checkpoint_sha256.txt
+evaluation/results/final_test/final_test_report.txt
+evaluation/results/ood_detection/locked_thresholds.json
+evaluation/results/ood_detection/ood_detection_audit.txt
+evaluation/results/ood_detection/threshold_calibration_report.txt
+evaluation/results/ood_detection/final_ood_rejection_report.txt
+
+# Dataset-derived photo montage galleries & oversized image collages (RealWaste thumbnails excluded)
+evaluation/results/miscellaneous_trash_audit_gallery.png
+evaluation/results/five_categories_audit_gallery.png
+evaluation/results/misclassified_gallery.png
+evaluation/results/ood_detection/textile_error_gallery.png
+
+# Per-image RealWaste predictions, similarity/manual audits & dataset split manifests
+# (originals preserved untouched locally; held/excluded from public release pending RealWaste license clarification)
+evaluation/results/predictions.csv
+evaluation/results/five_class_predictions.csv
+evaluation/results/ood_predictions.csv
+evaluation/results/misclassified_images.csv
+evaluation/results/miscellaneous_trash_manual_audit.csv
+evaluation/results/final_test/new_head_test_predictions.csv
+evaluation/results/ood_detection/new_head_ood_predictions.csv
+evaluation/results/ood_detection/textile_prediction_analysis.csv
+evaluation/results/ood_detection/ood_calibration_manifest.csv
+evaluation/results/ood_detection/ood_evaluation_manifest.csv
+evaluation/results/release_sanitized/train_manifest.csv
+evaluation/results/release_sanitized/validation_manifest.csv
+evaluation/results/release_sanitized/duplicate_audit.csv
+evaluation/results/release_sanitized/locked_thresholds.json
+evaluation/results/dataset_readiness_report.txt
+evaluation/results/label_mapping_audit.txt
+evaluation/results/misclassification_analysis.txt
+evaluation/results/ood_detection/textile_investigation_report.txt
+
+# React / Vite frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+*.tsbuildinfo
+
+# Logs, temporary scratch files & OS/IDE metadata
+*.log
+*.tmp
+scratch/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

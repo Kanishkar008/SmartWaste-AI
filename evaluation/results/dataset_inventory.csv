@@ -1,0 +1,10 @@
+category_folder,mapped_material_class,inclusion_status,total_files,readable_images,unreadable_images,formats,min_width,max_width,min_height,max_height,common_dimensions,min_aspect_ratio,max_aspect_ratio,mean_aspect_ratio,held_out_test_excluded,raw_candidate_count
+Cardboard,cardboard,included_5_class_pool,461,461,0,JPEG (461),524,524,524,524,524x524 (461),1.0,1.0,1.0,100,361
+Glass,glass,included_5_class_pool,420,420,0,JPEG (420),524,524,524,524,524x524 (420),1.0,1.0,1.0,100,320
+Metal,metal,included_5_class_pool,790,790,0,JPEG (790),524,524,524,524,524x524 (790),1.0,1.0,1.0,100,690
+Paper,paper,included_5_class_pool,500,500,0,JPEG (500),524,524,524,524,524x524 (500),1.0,1.0,1.0,100,400
+Plastic,plastic,included_5_class_pool,921,921,0,JPEG (921),524,524,524,524,524x524 (921),1.0,1.0,1.0,100,821
+Miscellaneous Trash,excluded_residual_category,excluded_from_training,495,495,0,JPEG (495),524,524,524,524,524x524 (495),1.0,1.0,1.0,0,0
+Food Organics,excluded_ood_category,excluded_from_training,411,411,0,JPEG (411),524,524,524,524,524x524 (411),1.0,1.0,1.0,0,0
+Textile Trash,excluded_ood_category,excluded_from_training,318,318,0,JPEG (318),524,524,524,524,524x524 (318),1.0,1.0,1.0,0,0
+Vegetation,excluded_ood_category,excluded_from_training,436,436,0,JPEG (436),524,524,524,524,524x524 (436),1.0,1.0,1.0,0,0

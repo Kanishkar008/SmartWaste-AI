@@ -1,0 +1,15 @@
+metric_or_class,original_6class_head_on_5class_test,new_5class_head,absolute_change,unit,notes
+overall_accuracy,54.2,86.8,32.6,percentage_points,271/500 vs 434/500 correct
+macro_f1,54.49,86.74,32.25,percentage_points,0.5449 vs 0.8674
+macro_precision,58.33,86.73,28.4,percentage_points,0.5833 vs 0.8673
+macro_recall,54.2,86.8,32.6,percentage_points,0.5420 vs 0.8680
+recall_cardboard,35.0,85.0,50.0,percentage_points,F1: 0.4545 -> 0.8543
+recall_glass,54.0,96.0,42.0,percentage_points,F1: 0.6067 -> 0.9505
+recall_metal,82.0,89.0,7.0,percentage_points,F1: 0.7162 -> 0.8856
+recall_paper,64.0,87.0,23.0,percentage_points,F1: 0.5356 -> 0.8529
+recall_plastic,36.0,77.0,41.0,percentage_points,F1: 0.4114 -> 0.7938
+predicted_count_cardboard,54,99,45,images (target=100),Deviation from 100: -46 -> -1
+predicted_count_glass,78,102,24,images (target=100),Deviation from 100: -22 -> +2
+predicted_count_metal,129,101,-28,images (target=100),Deviation from 100: +29 -> +1
+predicted_count_paper,139,104,-35,images (target=100),Deviation from 100: +39 -> +4
+predicted_count_plastic,75,94,19,images (target=100),Deviation from 100: -25 -> -6

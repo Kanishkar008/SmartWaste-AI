@@ -1,0 +1,54 @@
+SmartWaste AI - Phase 5, Step 2: Final OOD Rejection Evaluation Report
+==============================================================================
+
+1. Locked Configuration & Integrity Verification
+------------------------------------------------------------------------------
+Checkpoint Path:         training\outputs\five_class_head\best_five_class_head.pt
+Checkpoint SHA-256:      ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64 (after=ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64, unchanged=True)
+Target ID Retention:     95.00% (calibrated strictly on validation + OOD cal)
+Random Seed:             42
+Final ID Eval Set:       500 held-out test images (five_class_predictions.csv)
+Final OOD Eval Set:      583 untouched OOD images ({'Food Organics': 206, 'Textile Trash': 159, 'Vegetation': 218})
+CPU Inference Latency:   mean=1965.83 ms/img, median=391.39 ms/img
+Peak Process RSS:        860.93 MB
+
+2. Calibration vs. Final Evaluation Comparison (Combined OOD)
+------------------------------------------------------------------------------
+  Method: Mahalanobis Distance Alone (locked threshold=47.414267)
+    [Calibration: Val ID vs OOD Cal] ID Ret=94.98%, OOD Rej=53.44%, AUROC=0.8618, AUPR=0.8861
+    [Final Eval: Test ID vs OOD Eval] ID Ret=95.80% (FRR=4.20%), OOD Rej=56.60% (FAR=43.40%), AUROC=0.8550, AUPR=0.8887
+    Final Confusion Matrix [[ID_Accept, ID_Reject], [OOD_Accept, OOD_Reject]]: [[479, 21], [253, 330]]
+
+  Method: Mahalanobis + Predictive Entropy (locked threshold=1.312313)
+    [Calibration: Val ID vs OOD Cal] ID Ret=94.98%, OOD Rej=63.06%, AUROC=0.8966, AUPR=0.9151
+    [Final Eval: Test ID vs OOD Eval] ID Ret=95.20% (FRR=4.80%), OOD Rej=64.15% (FAR=35.85%), AUROC=0.8970, AUPR=0.9188
+    Final Confusion Matrix [[ID_Accept, ID_Reject], [OOD_Accept, OOD_Reject]]: [[476, 24], [209, 374]]
+
+  Method: Mahalanobis + Energy Score (locked threshold=1.122906)
+    [Calibration: Val ID vs OOD Cal] ID Ret=94.98%, OOD Rej=62.37%, AUROC=0.9019, AUPR=0.9170
+    [Final Eval: Test ID vs OOD Eval] ID Ret=95.60% (FRR=4.40%), OOD Rej=62.61% (FAR=37.39%), AUROC=0.9076, AUPR=0.9250
+    Final Confusion Matrix [[ID_Accept, ID_Reject], [OOD_Accept, OOD_Reject]]: [[478, 22], [218, 365]]
+
+3. Final OOD Evaluation Breakdown by Unsupported Category
+------------------------------------------------------------------------------
+  Mahalanobis Distance Alone:
+    - Food Organics   (n=206): OOD Rejection=62.62% | OOD False Accept=37.38% | AUROC=0.8943 | AUPR=0.8180
+    - Textile Trash   (n=159): OOD Rejection=10.69% | OOD False Accept=89.31% | AUROC=0.6451 | AUPR=0.3537
+    - Vegetation      (n=218): OOD Rejection=84.40% | OOD False Accept=15.60% | AUROC=0.9709 | AUPR=0.9392
+
+  Mahalanobis + Predictive Entropy:
+    - Food Organics   (n=206): OOD Rejection=72.33% | OOD False Accept=27.67% | AUROC=0.9380 | AUPR=0.8796
+    - Textile Trash   (n=159): OOD Rejection=16.35% | OOD False Accept=83.65% | AUROC=0.7264 | AUPR=0.4313
+    - Vegetation      (n=218): OOD Rejection=91.28% | OOD False Accept= 8.72% | AUROC=0.9828 | AUPR=0.9614
+
+  Mahalanobis + Energy Score:
+    - Food Organics   (n=206): OOD Rejection=72.82% | OOD False Accept=27.18% | AUROC=0.9406 | AUPR=0.8844
+    - Textile Trash   (n=159): OOD Rejection=18.24% | OOD False Accept=81.76% | AUROC=0.7692 | AUPR=0.4880
+    - Vegetation      (n=218): OOD Rejection=85.32% | OOD False Accept=14.68% | AUROC=0.9773 | AUPR=0.9519
+
+4. Honest Assessment & Limitations
+------------------------------------------------------------------------------
+  - 95% ID Retention Target: Under Mahalanobis-only, final held-out ID retention is 95.80% (target=95.00%, false rejection rate=4.20%).
+  - OOD Rejection on Untouched Split: Combined OOD rejection is 56.60% (false acceptance rate=43.40%, AUROC=0.8550).
+  - Hardest OOD Category: `Textile Trash` remains the hardest category (Mahalanobis-only rejection=10.69%, false acceptance=89.31%).
+  - Deployment Verdict: Suitable for research benchmarking only — NOT production-ready. Even the best detector still allows substantial false acceptance on visually overlapping OOD waste (especially Textile Trash), and all splits originate from a single facility (RealWaste / Whyte's Gully). External multi-environment validation is required before any operational deployment.

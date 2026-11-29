@@ -1,0 +1,7 @@
+true_label,total_predictions,correct_predictions,incorrect_predictions,accuracy,most_frequent_incorrect_predicted_class,most_frequent_incorrect_count,avg_confidence_correct,avg_confidence_incorrect
+cardboard,100,35,65,0.35,paper,44,0.8390748398644584,0.7534095897124364
+glass,100,54,46,0.54,plastic,30,0.868411202121664,0.8254763030487559
+metal,100,82,18,0.82,paper,11,0.9201303266170549,0.7342365880807241
+paper,100,64,36,0.64,trash,16,0.8816065010614693,0.691849109199312
+plastic,100,36,64,0.36,glass,17,0.8695961079663701,0.7887075510807335
+trash,100,5,95,0.05,paper,51,0.5889537751674652,0.775603091089349

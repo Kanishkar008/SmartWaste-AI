@@ -1,0 +1,6 @@
+method_name,score_direction,calibration_auroc,calibration_aupr,fpr_at_95_id_tpr,val_id_mean_score,ood_cal_mean_score,notes
+Mahalanobis Feature Distance (Train Features),Higher = more OOD (farther from nearest train Gaussian),0.8618,0.8861,0.4656,34.6049,51.5335,768-D frozen SigLIP regularized Mahalanobis distance
+Predictive Entropy,Higher = more OOD (higher uncertainty),0.7762,0.749,0.8454,0.5953,1.0246,Full 5-class softmax dispersion (max ln(5)=1.6094)
+Maximum Softmax Probability (1 - MSP),Higher = more OOD (lower max confidence),0.763,0.7268,0.8746,0.2087,0.3989,Baseline confidence-only score
+Energy Score (-LogSumExp),Higher = more OOD (weaker unnormalized logits),0.7589,0.7415,0.8368,-2.8986,-2.036,Temperature T=1.0 logit energy
+Cosine Feature Distance (Train Centroids),Higher = more OOD (farther from nearest train centroid),0.7531,0.8024,0.6014,0.1021,0.1487,768-D frozen SigLIP cosine distance to 5 train centroids

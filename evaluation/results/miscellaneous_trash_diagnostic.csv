@@ -1,0 +1,2 @@
+category,total_images,predicted_label_distribution,mean_confidence,median_confidence,count_conf_ge_0_60,pct_conf_ge_0_60,count_conf_ge_0_80,pct_conf_ge_0_80,count_conf_ge_0_90,pct_conf_ge_0_90,note
+Miscellaneous Trash,100,"{'paper': 51, 'metal': 15, 'plastic': 12, 'cardboard': 9, 'glass': 8, 'trash': 5}",0.7662706252932548,0.7912137806415558,79,79.0,49,49.0,35,35.0,Separate residual-category diagnostic only; NOT a standard OOD accuracy measurement because reliable per-image material ground truth has not been established.

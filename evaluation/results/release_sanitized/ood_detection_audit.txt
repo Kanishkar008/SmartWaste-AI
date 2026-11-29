@@ -1,0 +1,51 @@
+SmartWaste AI - Phase 5, Step 1: OOD Detection Feasibility Audit Report
+==============================================================================
+
+1. Audit Scope & Safeguards
+------------------------------------------------------------------------------
+Checkpoint Evaluated:   training\outputs\five_class_head\best_five_class_head.pt (unmodified)
+Checkpoint SHA-256:     ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64 (after=ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64, match=True)
+Total OOD Images:       1165 (Food Organics=411, Textile Trash=318, Vegetation=436)
+CPU Inference Latency:  mean=583.77 ms/img, median=638.00 ms/img
+Isolation Guarantees:   Held-out 500-image test set was NOT accessed; OOD evaluation split was NOT used for method comparison or threshold tuning; no rejection threshold implemented yet.
+
+2. OOD Confidence & Prediction Analysis vs. Known Validation Split
+------------------------------------------------------------------------------
+  - Validation_ID (5-Class) (n= 518): mean_conf=0.7913, median_conf=0.8746, mean_entropy=0.5953 | >=0.60: 78.57%, >=0.80: 61.58%, >=0.90: 46.14%
+      Predicted Material Mix: {'plastic': 151, 'metal': 145, 'cardboard': 78, 'paper': 76, 'glass': 68}
+  - Food Organics           (n= 411): mean_conf=0.5704, median_conf=0.5344, mean_entropy=1.0898 | >=0.60: 36.74%, >=0.80: 12.65%, >=0.90:  5.35%
+      Predicted Material Mix: {'plastic': 187, 'glass': 94, 'cardboard': 53, 'paper': 53, 'metal': 24}
+  - Textile Trash           (n= 318): mean_conf=0.6418, median_conf=0.6269, mean_entropy=0.9342 | >=0.60: 54.72%, >=0.80: 25.79%, >=0.90: 11.64%
+      Predicted Material Mix: {'paper': 137, 'metal': 84, 'plastic': 74, 'cardboard': 16, 'glass': 7}
+  - Vegetation              (n= 436): mean_conf=0.5953, median_conf=0.5677, mean_entropy=1.0236 | >=0.60: 44.72%, >=0.80: 16.28%, >=0.90:  4.82%
+      Predicted Material Mix: {'glass': 145, 'cardboard': 120, 'paper': 91, 'metal': 47, 'plastic': 33}
+  - All_OOD_Combined        (n=1165): mean_conf=0.5992, median_conf=0.5695, mean_entropy=1.0226 | >=0.60: 44.64%, >=0.80: 17.60%, >=0.90:  6.87%
+      Predicted Material Mix: {'plastic': 294, 'paper': 281, 'glass': 246, 'cardboard': 189, 'metal': 155}
+
+3. Safe OOD Experimental Split (Stratified, random_state=42)
+------------------------------------------------------------------------------
+  - OOD Calibration Partition (used below for candidate comparison): n=582 -> {'Food Organics': 205, 'Textile Trash': 159, 'Vegetation': 218}
+  - OOD Evaluation Partition (UNTOUCHED, reserved for future step): n=583 -> {'Food Organics': 206, 'Textile Trash': 159, 'Vegetation': 218}
+  - In-Distribution Feature Reference: training/cache/train_features.pt (n=2,067)
+  - In-Distribution Validation Comparison: training/cache/validation_features.pt (n=518)
+
+4. Candidate OOD Detection Methods (Validation ID vs. OOD Calibration Split Only)
+------------------------------------------------------------------------------
+  - Mahalanobis Feature Distance (Train Features)  | AUROC=0.8618 | AUPR=0.8861 | FPR@95%ID-TPR=0.4656 | mean(ID)=34.6049, mean(OOD_cal)=51.5335
+  - Predictive Entropy                             | AUROC=0.7762 | AUPR=0.7490 | FPR@95%ID-TPR=0.8454 | mean(ID)=0.5953, mean(OOD_cal)=1.0246
+  - Maximum Softmax Probability (1 - MSP)          | AUROC=0.7630 | AUPR=0.7268 | FPR@95%ID-TPR=0.8746 | mean(ID)=0.2087, mean(OOD_cal)=0.3989
+  - Energy Score (-LogSumExp)                      | AUROC=0.7589 | AUPR=0.7415 | FPR@95%ID-TPR=0.8368 | mean(ID)=-2.8986, mean(OOD_cal)=-2.0360
+  - Cosine Feature Distance (Train Centroids)      | AUROC=0.7531 | AUPR=0.8024 | FPR@95%ID-TPR=0.6014 | mean(ID)=0.1021, mean(OOD_cal)=0.1487
+
+5. Key Findings & Limitations
+------------------------------------------------------------------------------
+  - Confident OOD predictions persist in the 5-class head: overall OOD mean confidence is 0.5992 (vs. 0.7913 on Validation ID), with 44.64% of OOD images >=0.60 and 6.87% >=0.90.
+  - Strongest candidate detector on Validation ID vs. OOD Calibration is `Mahalanobis Feature Distance (Train Features)` (AUROC=0.8618, AUPR=0.8861, FPR@95%ID-TPR=0.4656).
+  - Limitation 1: Because `validation_features.pt` (n=518) was also used for early stopping and head selection, ID confidence/feature scores on validation may be slightly optimistic.
+  - Limitation 2: All RealWaste images share similar concrete-floor backgrounds, so feature-space distance can still show moderate overlap on visually textured OOD classes (such as Textile Trash vs. Paper/Cardboard).
+  - Limitation 3: No rejection threshold has been implemented or validated on the untouched OOD evaluation partition yet; this system is NOT production-ready for open-world OOD rejection.
+
+6. Recommended Next Experiment
+------------------------------------------------------------------------------
+  1. Calibrate a candidate OOD rejection rule using `Mahalanobis Feature Distance (Train Features)` (and compare against MSP/Entropy or a combined Mahalanobis + Energy score) strictly on `Validation ID (518)` vs. `ood_calibration_manifest.csv (582)` to target a fixed ID retention rate (e.g., 95% ID TPR).
+  2. Evaluate that frozen threshold once on the untouched `ood_evaluation_manifest.csv (583)` and on the held-out test set only after calibration is locked.

@@ -1,0 +1,19 @@
+SmartWaste AI - New 5-Class Head Held-Out Test Classification Report
+========================================================================
+
+Test Accuracy: 0.8680 (86.80%)
+Macro Avg    -> P=0.8673, R=0.8680, F1=0.8674
+Weighted Avg -> P=0.8673, R=0.8680, F1=0.8674
+
+              precision    recall  f1-score   support
+
+   cardboard     0.8586    0.8500    0.8543       100
+       glass     0.9412    0.9600    0.9505       100
+       metal     0.8812    0.8900    0.8856       100
+       paper     0.8365    0.8700    0.8529       100
+     plastic     0.8191    0.7700    0.7938       100
+
+    accuracy                         0.8680       500
+   macro avg     0.8673    0.8680    0.8674       500
+weighted avg     0.8673    0.8680    0.8674       500
+

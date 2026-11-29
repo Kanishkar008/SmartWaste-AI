@@ -1,0 +1,60 @@
+SmartWaste AI - Phase 3, Step 3: Corrected Baseline Report (Option B)
+============================================================================
+
+1. Why the Five-Class Benchmark Is the Primary Evaluation
+----------------------------------------------------------------------------
+The Phase 3 Step 2 label mapping audit established that RealWaste's `Cardboard`, `Glass`, `Metal`, `Paper`, and `Plastic` categories map cleanly to Trash-Net's five material classes (with limited boundary overlap such as printed retail cartons or clear containers). Evaluating these five material classes measures genuine material-classification capability on the 500 balanced material samples (100 per class) without taxonomy-induced distortion.
+
+2. Why `Miscellaneous Trash` Is Analyzed Separately
+----------------------------------------------------------------------------
+Both RealWaste documentation and visual audit of all 100 sampled images confirm that `Miscellaneous Trash` is a heterogeneous residual landfill category (mixing sponges, ceramics, electronics, hair/lint, backpacks, books, wood scraps, and metal hardware) rather than a uniform `trash` material class. Treating it as a single closed-set label penalized valid material identifications (e.g., paper books) and mixed taxonomy mismatch with classification error. It is therefore excluded from closed-set material accuracy and reported as a separate diagnostic (not a standard OOD accuracy metric, because per-image material ground truth is not established). The existing 1,165 OOD predictions (`Food Organics`, `Textile Trash`, `Vegetation`) remain unchanged.
+
+3. Original Six-Class Results (Historical Baseline)
+----------------------------------------------------------------------------
+Evaluated Images: 600 (6 classes x 100) | Accuracy: 0.4600 (46.00%)
+Macro Avg -> Precision: 0.4450, Recall: 0.4600, F1-score: 0.4309
+
+4. Corrected Five-Class Results (Primary Material-Class Baseline)
+----------------------------------------------------------------------------
+Note: Because the category scopes differ (5 material classes / 500 images vs. 6 classes / 600 images), the two evaluations are NOT directly equivalent; the 6-class run is retained only as a historical baseline.
+Evaluated Images: 500 (5 classes x 100) | Accuracy: 0.5420 (54.20%) [271/500]
+Macro Avg    -> Precision: 0.5833, Recall: 0.5420, F1-score: 0.5449
+Weighted Avg -> Precision: 0.5833, Recall: 0.5420, F1-score: 0.5449
+
+Per-Class Breakdown (5 Material Classes):
+  - cardboard : P=0.6481, R=0.3500, F1=0.4545, support=100
+  - glass     : P=0.6923, R=0.5400, F1=0.6067, support=100
+  - metal     : P=0.6357, R=0.8200, F1=0.7162, support=100
+  - paper     : P=0.4604, R=0.6400, F1=0.5356, support=100
+  - plastic   : P=0.4800, R=0.3600, F1=0.4114, support=100
+
+Separate `Miscellaneous Trash` Diagnostic (n=100, NOT standard OOD accuracy):
+  - Predicted Label Distribution: {'paper': 51, 'metal': 15, 'plastic': 12, 'cardboard': 9, 'glass': 8, 'trash': 5}
+  - Confidence: mean=0.7663, median=0.7912
+  - Confidence Thresholds -> >=0.60: 79/100 (79.00%), >=0.80: 49/100 (49.00%), >=0.90: 35/100 (35.00%)
+
+5. Which Material Categories Remain Difficult
+----------------------------------------------------------------------------
+  - `cardboard` (recall 0.3500, precision 0.6481, F1 0.4545): 44/100 samples misclassified as `paper` and 11/100 as `metal`.
+  - `plastic` (recall 0.3600, precision 0.4800, F1 0.4114): errors spread across `glass` (17/100), `metal` (16/100), `paper` (16/100), `cardboard` (8/100), and `trash` (7/100).
+  - `glass` (recall 0.5400, precision 0.6923, F1 0.6067): 30/100 samples misclassified as `plastic` and 10/100 as `metal`.
+  - `paper` shows higher recall (0.6400) but low precision (0.4604, F1 0.5356) due to false positives from `cardboard` (44) and `plastic` (16), plus 16/100 true `paper` images predicted as `trash`.
+  - `metal` remains the strongest material class (recall 0.8200, precision 0.6357, F1 0.7162).
+
+6. Does Prediction Skew Toward `paper` and `metal` Persist?
+----------------------------------------------------------------------------
+Yes. Even after excluding all 100 `Miscellaneous Trash` rows, the 500 remaining material images (100 actual per class) still exhibit strong skew toward `paper` and `metal`:
+  - cardboard : actual=100, predicted=54
+  - glass     : actual=100, predicted=78
+  - metal     : actual=100, predicted=129
+  - paper     : actual=100, predicted=139
+  - plastic   : actual=100, predicted=75
+  - trash     : actual=0, predicted=25
+Additionally, `trash` was predicted 25 times across the 500 material images (16 from `paper`, 7 from `plastic`, 1 from `cardboard`, 1 from `metal`), all counted as errors.
+
+7. Limitations of This Evaluation
+----------------------------------------------------------------------------
+  - `Miscellaneous Trash` (100 images) is excluded rather than manually re-annotated into material subclasses, so recoverable single-material items inside that folder are not scored.
+  - The 5-class sample consists of 100 images per class (500 total) from a single waste facility (Whyte's Gully) rather than the full 3,092 images across those 5 RealWaste folders.
+  - The pretrained model retains a 6-class linear head (`introvoyz045/Trash-Net`), so predictions can still fall into the 6th `trash` logit (25/500 images) without fine-tuning or head modification.
+  - Evaluation covers offline CPU predictions only; no threshold tuning or OOD calibration was applied.

@@ -1,0 +1,36 @@
+SmartWaste AI - Phase 5, Step 2: OOD Threshold Calibration Report
+==============================================================================
+
+1. Calibration Datasets & Strict Isolation
+------------------------------------------------------------------------------
+ID Reference (Cov/Centroids): training\cache\train_features.pt (n=2067)
+ID Calibration Set:           training\cache\validation_features.pt (n=518)
+OOD Calibration Set:          evaluation\results\ood_detection\ood_calibration_manifest.csv (n=582, counts={'Food Organics': 205, 'Textile Trash': 159, 'Vegetation': 218})
+Target ID Retention Rate:     95.00%
+Random Seed (OOD Split):      42
+Isolation Guarantee:          Held-out 500-image ID test set and 583-image OOD evaluation manifest were NOT accessed during calibration.
+
+2. Score Definitions & Direction
+------------------------------------------------------------------------------
+  - Mahalanobis Distance: min_c sqrt((z - mu_c)^T Sigma^-1 (z - mu_c)) in 768-D frozen SigLIP space (cov_reg=0.0001). Larger distance => more OOD.
+  - Predictive Entropy:   -sum_c p_c log(p_c). Larger entropy => higher uncertainty / more OOD.
+  - Energy Score:         -log(sum_c exp(logit_c)) at T=1.0. Less negative (larger) => more OOD.
+  - Combined Methods:     S(x) = w * z_mahal(x) + (1 - w) * z_sec(x), standardized strictly by ID calibration mean/std; w in [0.00, 1.00] (step 0.05) selected to maximize OOD calibration rejection at the 95% ID calibration quantile threshold.
+
+3. Calibrated Methods & Locked Thresholds
+------------------------------------------------------------------------------
+  Method: Mahalanobis Distance Alone (mahalanobis_only)
+    Locked Threshold:  47.414267 (reject if score > threshold)
+    Calibration Perf:  ID Retention=94.98%, ID False Reject=5.02%, OOD Rejection=53.44%, OOD False Accept=46.56%, AUROC=0.8618, AUPR=0.8861
+
+  Method: Mahalanobis + Predictive Entropy (mahalanobis_plus_entropy)
+    Selected Weights:  w_mahal=0.65, w_entropy=0.35
+    ID Standardization: mahal=(34.6049, std=7.0859), entropy=(0.5953, std=0.4223)
+    Locked Threshold:  1.312313 (reject if score > threshold)
+    Calibration Perf:  ID Retention=94.98%, ID False Reject=5.02%, OOD Rejection=63.06%, OOD False Accept=36.94%, AUROC=0.8966, AUPR=0.9151
+
+  Method: Mahalanobis + Energy Score (mahalanobis_plus_energy)
+    Selected Weights:  w_mahal=0.50, w_energy=0.50
+    ID Standardization: mahal=(34.6049, std=7.0859), energy=(-2.8986, std=1.0548)
+    Locked Threshold:  1.122906 (reject if score > threshold)
+    Calibration Perf:  ID Retention=94.98%, ID False Reject=5.02%, OOD Rejection=62.37%, OOD False Accept=37.63%, AUROC=0.9019, AUPR=0.9170

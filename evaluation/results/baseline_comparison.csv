@@ -1,0 +1,3 @@
+evaluation_version,baseline_role,num_classes,num_evaluated_images,accuracy,macro_precision,macro_recall,macro_f1,scope_note
+Original 6-Class Evaluation,Historical baseline,6,600,0.46,0.4450348086870477,0.45999999999999996,0.4309255478046436,Includes Miscellaneous Trash mapped provisionally to trash; not directly equivalent to 5-class material scope.
+Corrected 5-Class Evaluation,Primary material-class baseline,5,500,0.542,0.5833092819721564,0.542,0.5448875315608788,"Evaluates 5 material categories (cardboard, glass, metal, paper, plastic); Miscellaneous Trash excluded from closed-set accuracy and analyzed separately."

@@ -1,0 +1,15 @@
+# Core inference, API backend, image preprocessing, training & evaluation runtime
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.34.0,<1.0.0
+python-multipart>=0.0.19,<1.0.0
+pydantic>=2.10.0,<3.0.0
+torch>=2.1.0,<3.0.0
+transformers>=4.50.0,<6.0.0
+huggingface-hub>=0.25.0,<2.0.0
+pillow>=10.0.0,<13.0.0
+numpy>=1.24.0,<3.0.0
+pandas>=2.0.0,<3.0.0
+scikit-learn>=1.4.0,<2.0.0
+scipy>=1.11.0,<2.0.0
+matplotlib>=3.8.0,<4.0.0
+tqdm>=4.66.0,<5.0.0

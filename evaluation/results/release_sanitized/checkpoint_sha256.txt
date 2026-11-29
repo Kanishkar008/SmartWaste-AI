@@ -1,0 +1,6 @@
+checkpoint_path: training\outputs\five_class_head\best_five_class_head.pt
+sha256_before:   ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64
+sha256_after:    ba1e59f30465d8b183f1e4a3cefba94360d0ecf8f654efc746930e2e4145ad64
+unmodified:      True
+best_epoch:      29
+id2label:        {0: 'cardboard', 1: 'glass', 2: 'metal', 3: 'paper', 4: 'plastic'}

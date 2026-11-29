@@ -1,0 +1,6 @@
+class_label,readable_images,held_out_test_excluded,raw_candidates,quarantined_test_near_duplicates,usable_candidates,train_count,validation_count,train_ratio,validation_ratio
+cardboard,461,100,361,1,360,288,72,0.8,0.2
+glass,420,100,320,4,316,252,64,0.7975,0.2025
+metal,790,100,690,1,689,551,138,0.7997,0.2003
+paper,500,100,400,1,399,319,80,0.7995,0.2005
+plastic,921,100,821,0,821,657,164,0.8002,0.1998

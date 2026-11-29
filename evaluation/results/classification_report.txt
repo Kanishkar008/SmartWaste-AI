@@ -1,0 +1,86 @@
+SmartWaste AI - Phase 2 Independent Model Evaluation Report
+================================================================
+
+1. Evaluation Metadata
+----------------------------------------------------------------
+Model ID: introvoyz045/Trash-Net
+Architecture: SiglipForImageClassification
+Processor: AutoImageProcessor
+Execution Device: cpu
+Confidence Threshold (untuned): 0.60
+Sampling Seed (random_state): 42
+Closed-Set Sample Size per Class: 100 (total 600)
+OOD Sample Policy: All readable images (total 1165)
+
+2. Class Mapping & Dataset Counts
+----------------------------------------------------------------
+Closed-Set 6-Class Mapping:
+  Cardboard -> cardboard | total=461, readable=461, failed=0, sampled=100
+  Glass -> glass | total=420, readable=420, failed=0, sampled=100
+  Metal -> metal | total=790, readable=790, failed=0, sampled=100
+  Paper -> paper | total=500, readable=500, failed=0, sampled=100
+  Plastic -> plastic | total=921, readable=921, failed=0, sampled=100
+  Miscellaneous Trash -> trash [PROVISIONAL MAPPING - requires manual inspection] | total=495, readable=495, failed=0, sampled=100
+
+Excluded Unsupported Categories (Out-of-Distribution Only):
+  Food Organics -> EXCLUDED from 6-class accuracy | total=411, readable=411, failed=0, evaluated=411
+  Textile Trash -> EXCLUDED from 6-class accuracy | total=318, readable=318, failed=0, evaluated=318
+  Vegetation -> EXCLUDED from 6-class accuracy | total=436, readable=436, failed=0, evaluated=436
+
+3. Image Readability Validation
+----------------------------------------------------------------
+Total Unreadable / Failed Files: 0
+  None
+
+4. Six-Class Closed-Set Performance
+----------------------------------------------------------------
+Overall Accuracy: 0.4600 (46.00%) [276/600]
+Macro Avg    -> Precision: 0.4450, Recall: 0.4600, F1-score: 0.4309
+Weighted Avg -> Precision: 0.4450, Recall: 0.4600, F1-score: 0.4309
+Confidence   -> Mean: 0.8194, Median: 0.9000, Low-Confidence (<0.60): 105/600 (17.50%)
+CPU Latency  -> Mean: 364.05 ms/img, Median: 309.16 ms/img, Total Forward Pass Time: 218.43 s
+
+Detailed Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+   cardboard     0.5556    0.3500    0.4294       100
+       glass     0.6279    0.5400    0.5806       100
+       metal     0.5694    0.8200    0.6721       100
+       paper     0.3368    0.6400    0.4414       100
+     plastic     0.4138    0.3600    0.3850       100
+       trash     0.1667    0.0500    0.0769       100
+
+    accuracy                         0.4600       600
+   macro avg     0.4450    0.4600    0.4309       600
+weighted avg     0.4450    0.4600    0.4309       600
+
+Confusion Matrix (rows = true label, cols = predicted label):
+              cardboard      glass      metal      paper    plastic      trash
+cardboard            35          4         11         44          5          1
+glass                 2         54         10          4         30          0
+metal                 1          3         82         11          2          1
+paper                 8          0         10         64          2         16
+plastic               8         17         16         16         36          7
+trash                 9          8         15         51         12          5
+
+5. Unsupported Categories (Out-of-Distribution) Analysis
+----------------------------------------------------------------
+Note: Food Organics, Textile Trash, and Vegetation have no valid ground-truth class in this 6-class model. None of these predictions are counted as correct.
+Total OOD Samples Evaluated: 1165
+Overall OOD Confidence -> Mean: 0.7771, Median: 0.8170, Min: 0.2734, Max: 0.9998
+Confident OOD Predictions (>= 0.60): 902/1165 (77.42%)
+High-Confidence OOD Predictions -> >=0.80: 611/1165, >=0.90: 457/1165
+Overall Predicted Label Distribution: {'paper': 685, 'cardboard': 138, 'metal': 136, 'glass': 98, 'trash': 60, 'plastic': 48}
+
+  Category: Food Organics (n=411)
+    Confidence: mean=0.7940, median=0.8749, min=0.2734, max=0.9998
+    Confident Predictions (>=0.60): 327/411 (79.56%), >=0.80: 233, >=0.90: 195
+    Predicted Label Breakdown: {'paper': 145, 'metal': 93, 'glass': 79, 'cardboard': 54, 'plastic': 28, 'trash': 12}
+  Category: Textile Trash (n=318)
+    Confidence: mean=0.7971, median=0.8439, min=0.3581, max=0.9997
+    Confident Predictions (>=0.60): 255/318 (80.19%), >=0.80: 177, >=0.90: 131
+    Predicted Label Breakdown: {'paper': 225, 'metal': 37, 'trash': 18, 'plastic': 17, 'cardboard': 13, 'glass': 8}
+  Category: Vegetation (n=436)
+    Confidence: mean=0.7467, median=0.7655, min=0.2973, max=0.9996
+    Confident Predictions (>=0.60): 320/436 (73.39%), >=0.80: 201, >=0.90: 131
+    Predicted Label Breakdown: {'paper': 315, 'cardboard': 71, 'trash': 30, 'glass': 11, 'metal': 6, 'plastic': 3}
